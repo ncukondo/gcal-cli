@@ -1,3 +1,8 @@
+---
+name: create-task
+description: "Create a new task file from template."
+---
+
 # /create-task
 
 Create a new task file from template.

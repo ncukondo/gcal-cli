@@ -1,3 +1,8 @@
+---
+name: review-task
+description: "Review a task file for completeness and quality."
+---
+
 # /review-task
 
 Review a task file for completeness and quality.

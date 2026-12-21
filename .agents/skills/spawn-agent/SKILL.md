@@ -1,3 +1,8 @@
+---
+name: spawn-agent
+description: "Spawn a generic Claude agent for various tasks."
+---
+
 # /spawn-agent
 
 Spawn a generic Claude agent for various tasks.

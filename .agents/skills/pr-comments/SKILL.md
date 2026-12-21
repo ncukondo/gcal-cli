@@ -1,3 +1,8 @@
+---
+name: pr-comments
+description: "Respond to PR comments and review feedback."
+---
+
 # /pr-comments
 
 Respond to PR comments and review feedback.

@@ -1,3 +1,8 @@
+---
+name: review
+description: "Batch review: spawn reviewer agents for all open PRs."
+---
+
 # /review
 
 Batch review: spawn reviewer agents for all open PRs.

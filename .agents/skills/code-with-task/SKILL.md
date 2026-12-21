@@ -1,3 +1,8 @@
+---
+name: code-with-task
+description: "Implement a task from `spec/tasks/` in a git worktree following TDD."
+---
+
 # /code-with-task
 
 Implement a task from `spec/tasks/` in a git worktree following TDD.
