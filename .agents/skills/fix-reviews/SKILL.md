@@ -1,3 +1,8 @@
+---
+name: fix-reviews
+description: "Detect PRs with requested changes and spawn fixer agents."
+---
+
 # /fix-reviews
 
 Detect PRs with requested changes and spawn fixer agents.

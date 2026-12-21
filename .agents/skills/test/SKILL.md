@@ -1,3 +1,8 @@
+---
+name: test
+description: "Run tests, typecheck, and lint. Report results."
+---
+
 # /test
 
 Run tests, typecheck, and lint. Report results.

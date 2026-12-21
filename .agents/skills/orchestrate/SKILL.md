@@ -1,3 +1,8 @@
+---
+name: orchestrate
+description: "Control the background orchestrator that monitors worker states."
+---
+
 # /orchestrate
 
 Control the background orchestrator that monitors worker states.

@@ -1,3 +1,8 @@
+---
+name: merge-pr
+description: "Merge a pull request with full cleanup."
+---
+
 # /merge-pr
 
 Merge a pull request with full cleanup.

@@ -1,3 +1,8 @@
+---
+name: review-pr
+description: "Review a GitHub pull request."
+---
+
 # /review-pr
 
 Review a GitHub pull request.

@@ -1,3 +1,8 @@
+---
+name: status
+description: "Show project health and progress."
+---
+
 # /status
 
 Show project health and progress.
