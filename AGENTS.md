@@ -9,7 +9,7 @@ CLI tool for managing Google Calendar events, designed for AI agent integration.
 
 ## Tech Stack
 
-- **Runtime**: Bun
+- **Runtime**: Node for the installed CLI; Bun for development, tests and the build
 - **Language**: TypeScript
 - **Test**: Vitest
 - **Lint**: oxlint

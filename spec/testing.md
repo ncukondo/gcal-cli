@@ -90,6 +90,11 @@ E2E failures often reveal hidden issues that unit tests miss. Even when unit tes
 }
 ```
 
+## Requirements
+
+`tests/integration/dist-*.test.ts` build the CLI and run it as installed, so they need both
+`bun` and `node` on `PATH`.
+
 ## Directory Structure
 
 ```

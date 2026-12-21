@@ -12,7 +12,7 @@ Only calendars containing "main" in their name are targeted by default.
 
 | Component | Choice |
 |-----------|--------|
-| Runtime | Bun |
+| Runtime | Node 20+ (installed CLI), Bun (development, tests, build) |
 | Language | TypeScript |
 | CLI Framework | commander |
 | Google API | googleapis |
