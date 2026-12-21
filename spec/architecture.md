@@ -37,6 +37,8 @@ gcal-cli/
 │   │   ├── api.ts            # Google Calendar API wrapper
 │   │   ├── tasks-api.ts      # Google Tasks API wrapper
 │   │   ├── auth.ts           # OAuth handling
+│   │   ├── google.ts         # The Google API clients in use
+│   │   ├── fetch.ts          # fetch that follows HTTPS_PROXY
 │   │   ├── config.ts         # Config file management
 │   │   ├── timezone.ts       # Timezone resolution
 │   │   ├── filter.ts         # Event filtering (busy/free/confirmed)
@@ -117,6 +119,7 @@ Each command file exports a function that:
 {
   "dependencies": {
     "commander": "^12.0.0",
+    "gaxios": "^6.7.1",
     "googleapis": "^130.0.0",
     "date-fns": "^3.0.0",
     "date-fns-tz": "^3.0.0",
@@ -146,16 +149,42 @@ bun run src/index.ts
 bun run build   # bun scripts/build.ts
 ```
 
-`scripts/build.ts` runs `Bun.build` (`target: "node"`) and then removes the `// @bun`
-pragma the bundler adds because of the `#!/usr/bin/env bun` shebang. Bun reads a file that
-has the pragma as Latin-1, but the bundler leaves some non-ASCII text raw, so the installed
-CLI printed it garbled (#77). `tests/integration/dist-encoding.test.ts` guards this.
+`scripts/build.ts` runs `Bun.build` (`target: "node"`). The bundle starts with
+`#!/usr/bin/env node`, taken from `src/index.ts`, so the installed CLI runs on Node.
+
+**The shebang must not be `bun`:**
+
+- Bun loads `bunfig.toml` (including the scripts its `preload` names) and `.env*` from the
+  current directory before it runs a script. The CLI must not depend on, or run, files that
+  happen to be in the folder it is started from. Flags in the shebang are no substitute:
+  Bun versions before `--no-env-file` ignore it without an error.
+- The bundler adds a `// @bun` pragma for a `bun` shebang. Bun reads a file that has the
+  pragma as Latin-1, but the bundler leaves some non-ASCII text raw, so the installed CLI
+  printed it garbled (#77).
+
+`tests/integration/dist-runtime.test.ts` and `dist-encoding.test.ts` guard these. When Bun
+itself is told to run the CLI (`bunx --bun`, or `bunx` where Node is missing), Bun still
+loads those files first; the CLI cannot prevent that.
+
+What running on Node requires of the source:
+
+- No `Bun.*` or `bun:` API in `src/` (scripts and tests may use them).
+- Outside the googleapis clients, make requests with `proxyFetch` (`src/lib/fetch.ts`), not
+  the global `fetch`, which ignores `HTTPS_PROXY` in Node.
+- Import Google APIs from `src/lib/google.ts`, not from `googleapis`, whose entry point loads
+  every Google API: a 22MB bundle and 0.7s of startup instead of 1.4MB and 0.15s.
+
+`bun run src/index.ts` and the tests run on Bun from the repository root, so a `.env` there
+is still read during development.
 
 ### Build (single binary)
 
 ```bash
-bun build src/index.ts --compile --outfile gcal
+bun run build:bin
 ```
+
+Not distributed. The script turns off the loading of `bunfig.toml` and `.env` from the
+current directory, which a compiled binary does by default.
 
 ## Error Handling Pattern
 

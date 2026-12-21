@@ -1,6 +1,5 @@
 import * as nodeFs from "node:fs";
-import { google } from "googleapis";
-import type { calendar_v3 } from "googleapis";
+import { google, type calendar_v3 } from "../lib/google.ts";
 import type { AuthFsAdapter } from "../lib/auth.ts";
 import type {
   GoogleCalendarApi,

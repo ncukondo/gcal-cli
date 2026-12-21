@@ -1,4 +1,5 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import "./no-deprecation.ts";
 import { createProgram, resolveGlobalOptions, handleError } from "./cli.ts";
 import { registerCommands } from "./commands/index.ts";
 

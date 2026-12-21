@@ -1,6 +1,7 @@
 import http from "node:http";
-import { google } from "googleapis";
 import type { ErrorCode } from "../types/index.ts";
+import { proxyFetch } from "./fetch.ts";
+import { google } from "./google.ts";
 
 export interface AuthFsAdapter {
   existsSync: (path: string) => boolean;
@@ -176,7 +177,7 @@ const GOOGLE_REVOKE_URL = "https://oauth2.googleapis.com/revoke";
 export async function refreshAccessToken(
   credentials: ClientCredentials,
   tokens: TokenData,
-  fetchFn: typeof globalThis.fetch = globalThis.fetch,
+  fetchFn: typeof globalThis.fetch = proxyFetch,
 ): Promise<TokenData> {
   const body = new URLSearchParams({
     client_id: credentials.clientId,
@@ -216,7 +217,7 @@ type OAuth2Client = InstanceType<(typeof google.auth)["OAuth2"]>;
 
 export async function getAuthenticatedClient(
   fs: AuthFsAdapter,
-  fetchFn: typeof globalThis.fetch = globalThis.fetch,
+  fetchFn: typeof globalThis.fetch = proxyFetch,
 ): Promise<OAuth2Client> {
   const credentials = getClientCredentials(fs);
   const tokens = loadTokens(fs);
@@ -267,7 +268,7 @@ export interface OAuthFlowResult {
 export async function startOAuthFlow(
   credentials: ClientCredentials,
   fs: AuthFsAdapter,
-  fetchFn: typeof globalThis.fetch = globalThis.fetch,
+  fetchFn: typeof globalThis.fetch = proxyFetch,
 ): Promise<OAuthFlowResult> {
   return new Promise((resolve) => {
     const server = http.createServer();
@@ -360,7 +361,7 @@ export async function startOAuthFlow(
 
 export async function revokeTokens(
   fs: AuthFsAdapter,
-  fetchFn: typeof globalThis.fetch = globalThis.fetch,
+  fetchFn: typeof globalThis.fetch = proxyFetch,
 ): Promise<void> {
   const tokens = loadTokens(fs);
 
