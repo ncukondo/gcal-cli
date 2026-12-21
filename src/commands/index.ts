@@ -1,4 +1,3 @@
-import { google } from "googleapis";
 import type { Command } from "commander";
 import { createAuthCommand, handleAuth, handleAuthStatus, handleAuthLogout } from "./auth.ts";
 import { createSearchCommand, handleSearch } from "./search.ts";
@@ -22,6 +21,8 @@ import { fsAdapter, createGoogleCalendarApi, createGoogleTasksClient } from "./s
 import type { GoogleTasksClient } from "../lib/tasks-api.ts";
 import { resolveGlobalOptions, handleError, finish } from "../cli.ts";
 import { loadConfig, selectCalendars } from "../lib/config.ts";
+import { proxyFetch } from "../lib/fetch.ts";
+import { google } from "../lib/google.ts";
 import type { OutputFormat, TaskListConfig } from "../types/index.ts";
 import {
   getAuthenticatedClient,
@@ -78,7 +79,7 @@ export function registerCommands(program: Command): void {
       fs: fsAdapter,
       format: globalOpts.format,
       write,
-      fetchFn: globalThis.fetch,
+      fetchFn: proxyFetch,
     };
 
     try {
@@ -516,7 +517,7 @@ export function registerCommands(program: Command): void {
           const { authUrl, waitForCode, server } = await startOAuthFlow(
             credentials,
             fsAdapter,
-            globalThis.fetch,
+            proxyFetch,
           );
           write(`Not authenticated. Starting OAuth flow...`);
           write(`Open this URL in your browser:\n${authUrl}`);
@@ -525,6 +526,8 @@ export function registerCommands(program: Command): void {
             write("Authentication successful.");
           } finally {
             server.close();
+            // See handleAuth: a browser's keep-alive connection would delay the exit.
+            server.closeAllConnections();
           }
         },
         fs: fsAdapter,
